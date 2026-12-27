@@ -1,6 +1,7 @@
 import 'package:flutter/services.dart';
 import 'package:campus_informa/main.dart';
 import 'package:campus_informa/datos/repositorio.dart';
+import 'package:campus_informa/estado/tablon.dart';
 import 'package:campus_informa/modelo/noticia.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -12,10 +13,44 @@ void main() {
       'categoria': 'Eventos',
       'autor': 'Club',
       'contenido': 'Taller',
+      'resumen': 'Introducción al curso',
+      'leida': true,
       'fecha': '2026-12-23',
     });
     expect(n.dia, '23/12/2026');
     expect(n.categoria, 'Eventos');
+    expect(n.resumen, 'Introducción al curso');
+    expect(n.leida, isTrue);
+  });
+  test('Un aviso nuevo empieza sin leer y resume sin cortar palabras', () {
+    const texto =
+        'Uno dos tres cuatro cinco seis siete ocho nueve diez once doce trece catorce quince dieciséis diecisiete';
+    final n = Noticia('Curso', 'Eventos', 'Club', texto, DateTime(2026));
+    expect(n.leida, isFalse);
+    expect(n.resumen, '${texto.split(' diecisiete').first}…');
+    expect(n.contenido, texto);
+  });
+  test('Solo se marca la noticia elegida aunque se repita el título', () {
+    final tablon = Tablon(RepositorioLocal());
+    addTearDown(tablon.dispose);
+    Noticia crear() => Noticia(
+      'Taller',
+      'Eventos',
+      'Club',
+      'Sesión de programación',
+      DateTime(2026),
+    );
+    final primera = crear();
+    final segunda = crear();
+    tablon.publicar(primera);
+    tablon.publicar(segunda);
+    var cambios = 0;
+    tablon.addListener(() => cambios++);
+    tablon.marcarLeida(primera);
+    tablon.marcarLeida(primera);
+    expect(primera.leida, isTrue);
+    expect(segunda.leida, isFalse);
+    expect(cambios, 1);
   });
   test('Título de cinco caracteres sin espacios exteriores', () {
     expect(validarTitulo('  Hola  '), isNotNull);
@@ -47,6 +82,55 @@ void main() {
     );
   }
 
+  testWidgets(
+    'Marcar como leída cambia el icono y conserva el filtro al reintentar',
+    (t) async {
+      await inicio(t);
+      await t.enterText(find.byType(TextField), 'entre semana');
+      await t.pumpAndSettle();
+      final titulo = find.text('Biblioteca amplía su horario en exámenes');
+      expect(find.byIcon(Icons.mail_outline), findsOneWidget);
+      expect(find.text('Sin leer'), findsOneWidget);
+      await t.tap(titulo);
+      await t.pumpAndSettle();
+      final marcar = find.text('Marcar como leída');
+      await t.ensureVisible(marcar);
+      await t.tap(marcar);
+      await t.pumpAndSettle();
+      expect(find.text('Marcada como leída'), findsOneWidget);
+      expect(marcar, findsNothing);
+      await t.pageBack();
+      await t.pumpAndSettle();
+      expect(find.text('entre semana'), findsOneWidget);
+      expect(find.text('Leída'), findsOneWidget);
+      expect(find.byIcon(Icons.drafts_outlined), findsOneWidget);
+      expect(find.byIcon(Icons.mail_outline), findsNothing);
+      await t.tap(find.byTooltip('Simular error de carga'));
+      await t.pumpAndSettle();
+      await t.tap(find.text('Reintentar'));
+      await t.pumpAndSettle();
+      expect(find.text('Leída'), findsOneWidget);
+      await t.tap(titulo);
+      await t.pumpAndSettle();
+      expect(find.text('Marcada como leída'), findsOneWidget);
+    },
+  );
+  testWidgets(
+    'Abrir sin marcar conserva el sobre cerrado en pantalla pequeña',
+    (t) async {
+      await t.binding.setSurfaceSize(const Size(320, 640));
+      addTearDown(() => t.binding.setSurfaceSize(null));
+      await inicio(t);
+      await t.enterText(find.byType(TextField), 'prototipos');
+      await t.pumpAndSettle();
+      await t.tap(find.text('Taller de prototipos con Flutter'));
+      await t.pumpAndSettle();
+      await t.pageBack();
+      await t.pumpAndSettle();
+      expect(find.text('Sin leer'), findsOneWidget);
+      expect(find.byIcon(Icons.mail_outline), findsOneWidget);
+    },
+  );
   testWidgets('Buscar, abrir, volver, vaciar y recuperar tras error', (
     t,
   ) async {

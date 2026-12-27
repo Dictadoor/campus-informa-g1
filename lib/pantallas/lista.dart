@@ -129,7 +129,7 @@ class _ListaState extends State<Lista> {
                     ),
                   ],
                   Datos(:final noticias) => [
-                    for (final n in noticias) _Tarjeta(n),
+                    for (final n in noticias) _Tarjeta(n, tablon),
                   ],
                 },
               ],
@@ -143,7 +143,8 @@ class _ListaState extends State<Lista> {
 
 class _Tarjeta extends StatelessWidget {
   final Noticia noticia;
-  const _Tarjeta(this.noticia);
+  final Tablon tablon;
+  const _Tarjeta(this.noticia, this.tablon);
   @override
   Widget build(BuildContext context) {
     final n = noticia;
@@ -161,27 +162,37 @@ class _Tarjeta extends StatelessWidget {
       child: InkWell(
         onTap: () => Navigator.push(
           context,
-          MaterialPageRoute<void>(builder: (_) => Detalle(n)),
+          MaterialPageRoute<void>(builder: (_) => Detalle(n, tablon)),
         ),
         child: Padding(
           padding: const EdgeInsets.all(18),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Row(
+              Wrap(
+                spacing: 12,
+                runSpacing: 6,
+                alignment: WrapAlignment.spaceBetween,
+                crossAxisAlignment: WrapCrossAlignment.center,
                 children: [
-                  Icon(icono, color: color, size: 20),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: Text(
-                      n.categoria,
-                      style: TextStyle(
-                        color: color,
-                        fontWeight: FontWeight.bold,
+                  Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(icono, color: color, size: 20),
+                      const SizedBox(width: 6),
+                      Flexible(
+                        child: Text(
+                          n.categoria,
+                          style: TextStyle(
+                            color: color,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
                       ),
-                    ),
+                    ],
                   ),
                   Text(n.dia),
+                  _EstadoLectura(n.leida),
                 ],
               ),
               const SizedBox(height: 10),
@@ -195,13 +206,53 @@ class _Tarjeta extends StatelessWidget {
               ),
               const SizedBox(height: 6),
               Text(
-                n.contenido,
+                n.resumen,
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
                 style: const TextStyle(height: 1.5, color: Color(0xff465967)),
               ),
             ],
           ),
+        ),
+      ),
+    );
+  }
+}
+
+class _EstadoLectura extends StatelessWidget {
+  final bool leida;
+  const _EstadoLectura(this.leida);
+
+  @override
+  Widget build(BuildContext context) {
+    final color = leida ? const Color(0xff00665d) : const Color(0xff244869);
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: leida ? const Color(0xffdef4ee) : const Color(0xffeaf1f9),
+        borderRadius: BorderRadius.circular(20),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(
+              leida ? Icons.drafts_outlined : Icons.mail_outline,
+              size: 17,
+              color: color,
+            ),
+            const SizedBox(width: 5),
+            Flexible(
+              child: Text(
+                leida ? 'Leída' : 'Sin leer',
+                style: TextStyle(
+                  color: color,
+                  fontSize: 13,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ),
+          ],
         ),
       ),
     );

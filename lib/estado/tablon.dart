@@ -49,12 +49,19 @@ class Tablon extends ChangeNotifier {
     final clave = texto.trim().toLowerCase();
     final lista = _todas
         .where(
-          (n) => '${n.titulo} ${n.categoria} ${n.autor} ${n.contenido}'
-              .toLowerCase()
-              .contains(clave),
+          (n) =>
+              '${n.titulo} ${n.categoria} ${n.autor} ${n.resumen} ${n.contenido}'
+                  .toLowerCase()
+                  .contains(clave),
         )
         .toList();
     estado = lista.isEmpty ? Vacio() : Datos(lista);
+    notifyListeners();
+  }
+
+  void marcarLeida(Noticia noticia) {
+    if (noticia.leida || !_todas.contains(noticia)) return;
+    noticia.marcarLeida();
     notifyListeners();
   }
 

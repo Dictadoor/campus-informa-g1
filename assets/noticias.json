@@ -1,6 +1,8 @@
 [
   {
     "titulo": "Abren las postulaciones a becas de movilidad",
+    "resumen": "Entrega tus notas y tu carta de motivación hasta el 15 de enero.",
+    "leida": false,
     "categoria": "Becas",
     "autor": "Relaciones Internacionales",
     "contenido": "Hasta el 15 de enero puedes presentar tu certificado de notas y una carta de motivación en la oficina de movilidad, bloque B. La charla informativa será el 5 de enero a las 10:00.",
@@ -8,6 +10,8 @@
   },
   {
     "titulo": "Biblioteca amplía su horario en exámenes",
+    "resumen": "Del 4 al 15 de enero podrás estudiar hasta las 21:00 entre semana.",
+    "leida": false,
     "categoria": "Servicios",
     "autor": "Biblioteca Central",
     "contenido": "Del 4 al 15 de enero las salas de estudio estarán abiertas hasta las 21:00 de lunes a viernes. Presenta tu carné para ingresar.",
@@ -15,6 +19,8 @@
   },
   {
     "titulo": "Taller de prototipos con Flutter",
+    "resumen": "Hay 24 plazas para el taller del 8 de enero en el laboratorio 3.",
+    "leida": false,
     "categoria": "Eventos",
     "autor": "Club de Software",
     "contenido": "Trae tu portátil al laboratorio 3 el 8 de enero a las 14:00. Construiremos una interfaz adaptable en parejas. Hay 24 puestos disponibles.",
@@ -22,6 +28,8 @@
   },
   {
     "titulo": "Revisión de calificaciones del primer ciclo",
+    "resumen": "Puedes pedir una revisión de tus notas hasta el 7 de enero.",
+    "leida": false,
     "categoria": "Académico",
     "autor": "Secretaría Académica",
     "contenido": "Consulta tus notas en el portal y presenta solicitudes de revisión hasta el 7 de enero. Indica la materia y la evaluación correspondiente.",
@@ -29,6 +37,8 @@
   },
   {
     "titulo": "Cambios en la ruta norte",
+    "resumen": "La parada se traslada al coliseo a partir del 4 de enero.",
+    "leida": false,
     "categoria": "Servicios",
     "autor": "Transporte Universitario",
     "contenido": "Desde el 4 de enero la parada de la puerta norte se traslada al coliseo por obras. Se mantienen las frecuencias de salida.",
@@ -36,6 +46,8 @@
   },
   {
     "titulo": "Convocatoria para el coro universitario",
+    "resumen": "Prepara una canción para la audición del 12 de enero a las 15:30.",
+    "leida": false,
     "categoria": "Eventos",
     "autor": "Extensión Cultural",
     "contenido": "Las audiciones serán el 12 de enero en el auditorio pequeño desde las 15:30. Prepara una canción de tu elección.",
@@ -43,6 +55,8 @@
   },
   {
     "titulo": "Inscripciones para ayudantías de programación",
+    "resumen": "Si aprobaste Programación II, pide una entrevista hasta el 11 de enero.",
+    "leida": false,
     "categoria": "Académico",
     "autor": "Facultad de Ingeniería",
     "contenido": "Quienes aprobaron Programación II pueden solicitar una entrevista en coordinación hasta el 11 de enero. Adjunta tu horario de clases.",
@@ -50,6 +64,8 @@
   },
   {
     "titulo": "Renovación de ayudas de alimentación",
+    "resumen": "Actualiza tu ficha y entrega el comprobante de matrícula antes del 9 de enero.",
+    "leida": false,
     "categoria": "Becas",
     "autor": "Bienestar Estudiantil",
     "contenido": "Actualiza tu ficha socioeconómica antes del 9 de enero y entrega el comprobante de matrícula en la ventanilla 2.",

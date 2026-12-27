@@ -11,11 +11,19 @@ abstract interface class Repositorio {
 
 class RepositorioLocal implements Repositorio {
   final _nuevas = <Noticia>[];
+  List<Noticia>? _iniciales;
+
   @override
   Future<List<Noticia>> leer() async {
+    // Al reintentar se conservan las marcas de lectura de esta sesión.
+    final iniciales = _iniciales ??= await _cargarIniciales();
+    return [..._nuevas, ...iniciales];
+  }
+
+  Future<List<Noticia>> _cargarIniciales() async {
     final texto = await rootBundle.loadString('assets/noticias.json');
     final filas = (jsonDecode(texto) as List).cast<Map<String, dynamic>>();
-    return [..._nuevas, ...filas.map(Noticia.deJson)];
+    return filas.map(Noticia.deJson).toList();
   }
 
   @override
